@@ -94,6 +94,26 @@ export default function Home() {
         </div>
       </section>
 
+
+{/* Development Status */}
+<div className="pointer-events-none fixed bottom-5 right-5 z-50">
+  <div className="flex items-center gap-3 rounded-full border border-white/10 bg-neutral-900/80 px-4 py-2.5 backdrop-blur-md">
+
+    {/* Animated Status Indicator */}
+    <span className="relative flex h-2.5 w-2.5">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-75" />
+      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-yellow-500" />
+    </span>
+
+    {/* Status Text */}
+    <span className="font-mono text-xs tracking-wide text-neutral-400">
+      Website Under Development
+    </span>
+
+  </div>
+</div>
+
+
     </main>
   );
 }
