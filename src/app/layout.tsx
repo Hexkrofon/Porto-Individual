@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Nama Anda",
+  title: "Portfolio | Aldo",
   description: "Portofolio pribadi untuk menampilkan proyek, keahlian, dan kontak.",
 };
 
