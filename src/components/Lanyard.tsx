@@ -37,16 +37,46 @@ interface LanyardProps {
   transparent?: boolean;
 }
 
+// true while the card is being held, so touch scrolling can be blocked only then
+let cardGrabbed = false;
+
 export default function Lanyard({
   position = [0, 0, 30],
   gravity = [0, -40, 0],
   fov = 20,
   transparent = true
 }: LanyardProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    // Canvas allows page scroll (touch-action: pan-y); cancel it only when the card is grabbed
+    const block = (e: TouchEvent) => {
+      if (cardGrabbed && e.cancelable) e.preventDefault();
+    };
+    const release = () => {
+      cardGrabbed = false;
+    };
+    el.addEventListener('touchstart', block, { passive: false });
+    el.addEventListener('touchmove', block, { passive: false });
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    return () => {
+      el.removeEventListener('touchstart', block);
+      el.removeEventListener('touchmove', block);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+    };
+  }, []);
+
   return (
-    <div className="relative z-0 w-full h-full flex justify-center items-center transform scale-100 origin-center">
+    <div
+      ref={wrapperRef}
+      className="relative z-0 w-full h-full flex justify-center items-center transform scale-100 origin-center"
+    >
       <Canvas
-        className="touch-none"
+        style={{ touchAction: 'pan-y' }}
         camera={{ position, fov }}
         gl={{ alpha: transparent }}
         onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
@@ -211,7 +241,7 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
 
   return (
     <>
-<group position={[isSmall ? 0 : 2, isSmall ? 4 : 5, 0]}>        <RigidBody ref={fixed} {...segmentProps} type={'fixed' as RigidBodyProps['type']} />
+<group position={[isSmall ? 0 : 2, isSmall ? 5.2 : 5, 0]}>        <RigidBody ref={fixed} {...segmentProps} type={'fixed' as RigidBodyProps['type']} />
         <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps} type={'dynamic' as RigidBodyProps['type']}>
           <BallCollider args={[0.1]} />
         </RigidBody>
@@ -235,10 +265,12 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
             onPointerOut={() => hover(false)}
             onPointerUp={(e: any) => {
               e.target.releasePointerCapture(e.pointerId);
+              cardGrabbed = false;
               drag(false);
             }}
             onPointerDown={(e: any) => {
               e.target.setPointerCapture(e.pointerId);
+              cardGrabbed = true;
               drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())));
             }}
           >

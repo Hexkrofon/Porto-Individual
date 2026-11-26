@@ -14,13 +14,15 @@ export default function Home() {
     <main className="relative flex min-h-svh w-full flex-col overflow-hidden bg-black text-white lg:block lg:min-h-screen">
 
       {/* Lanyard - Full Screen Canvas */}
-      <section className="relative z-10 h-[55svh] min-h-[320px] w-full lg:absolute lg:inset-0 lg:h-screen">
+      {/* Mobile: canvas jadi layer absolut setinggi layar di belakang teks, spacer menjaga layout */}
+      <section className="absolute inset-x-0 top-0 z-10 h-svh w-full lg:inset-0 lg:h-screen">
         <Lanyard
           position={[0, 0, 20]}
           gravity={[0, -40, 0]}
           fov={15}
         />
       </section>
+      <div aria-hidden className="h-[55svh] min-h-[320px] w-full shrink-0 lg:hidden" />
 
       {/* Welcome & About Me */}
       <div className="pointer-events-none relative z-20 w-full px-6 sm:px-10 lg:absolute lg:left-[10%] lg:top-[30%] lg:w-fit lg:-translate-y-1/2 lg:px-0">
