@@ -128,3 +128,14 @@
     @apply font-sans;
   }
 }
+
+/* Responsive size for the WELCOME split-flap text */
+:root {
+  --welcome-font-size: clamp(1.5rem, 8vw, 2.75rem);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --welcome-font-size: clamp(1.25rem, 3.5vw, 4rem);
+  }
+}

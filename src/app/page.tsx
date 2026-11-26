@@ -11,10 +11,10 @@ const orbitron = Orbitron({
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-black text-white">
+    <main className="relative flex min-h-svh w-full flex-col overflow-hidden bg-black text-white lg:block lg:min-h-screen">
 
       {/* Lanyard - Full Screen Canvas */}
-      <section className="absolute inset-0 z-10 h-screen w-full">
+      <section className="relative z-10 h-[55svh] min-h-[320px] w-full lg:absolute lg:inset-0 lg:h-screen">
         <Lanyard
           position={[0, 0, 20]}
           gravity={[0, -40, 0]}
@@ -23,7 +23,7 @@ export default function Home() {
       </section>
 
       {/* Welcome & About Me */}
-      <div className="pointer-events-none absolute left-[10%] top-[30%] z-20 w-fit -translate-y-1/2">
+      <div className="pointer-events-none relative z-20 w-full px-6 sm:px-10 lg:absolute lg:left-[10%] lg:top-[30%] lg:w-fit lg:-translate-y-1/2 lg:px-0">
 
         {/* Welcome Text */}
         <SplitFlapText
@@ -42,27 +42,27 @@ export default function Home() {
           depth={0.5}
           tileRadius={8}
           gap="clamp(2px, 0.5vw, 6px)"
-          fontSize="clamp(1.25rem, 3.5vw, 4rem)"
+          fontSize="var(--welcome-font-size)"
           loop
           padTo={8}
           intro
         />
 
         {/* About Me */}
-        <div className="absolute left-0 top-full mt-8 w-[40vw] max-w-[480px]">
+        <div className="mt-6 w-full max-w-[480px] lg:absolute lg:left-0 lg:top-full lg:mt-8 lg:w-[40vw]">
 
           {/* Decorative Line */}
           <div className="mb-4 h-[2px] w-12 bg-neutral-400" />
 
           {/* About Me Heading */}
           <h2
-            className={`${orbitron.className} text-xl font-bold tracking-[0.15em] text-white md:text-2xl`}
+            className={`${orbitron.className} text-lg font-bold tracking-[0.15em] text-white sm:text-xl lg:text-2xl`}
           >
             ABOUT ME
           </h2>
 
           {/* About Me Description */}
-          <p className="mt-4 text-sm font-light leading-relaxed text-neutral-400 md:text-base">
+          <p className="mt-3 text-sm font-light leading-relaxed text-neutral-400 sm:text-base lg:mt-4">
             Hi, my name is Pniel Alfrado Salakay.
             I'm currently studying computer science at state university of Surabaya.
             I like to explore, learn new things, and whatever else comes my way
@@ -73,8 +73,8 @@ export default function Home() {
       </div>
 
       {/* Name Text */}
-      <section className="pointer-events-none absolute bottom-4 left-0 z-20 flex h-[200px] w-full items-center justify-center px-4">
-        <div className="pointer-events-auto">
+      <section className="pointer-events-none relative z-20 mt-6 flex h-[140px] w-full items-center justify-center px-4 lg:absolute lg:bottom-4 lg:left-0 lg:mt-0 lg:h-[200px]">
+        <div className="pointer-events-auto max-w-full">
           <TechText
             text="ALDO"
             fontFamily={orbitron.style.fontFamily}
@@ -96,8 +96,8 @@ export default function Home() {
 
 
 {/* Development Status */}
-<div className="pointer-events-none fixed bottom-5 right-5 z-50">
-  <div className="flex items-center gap-3 rounded-full border border-white/10 bg-neutral-900/80 px-4 py-2.5 backdrop-blur-md">
+<div className="pointer-events-none z-50 mt-auto flex justify-center px-4 pb-6 pt-2 lg:fixed lg:bottom-5 lg:right-5 lg:mt-0 lg:p-0">
+  <div className="flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/80 px-3 py-2 backdrop-blur-md lg:gap-3 lg:px-4 lg:py-2.5">
 
     {/* Animated Status Indicator */}
     <span className="relative flex h-2.5 w-2.5">
@@ -106,7 +106,7 @@ export default function Home() {
     </span>
 
     {/* Status Text */}
-    <span className="font-mono text-xs tracking-wide text-neutral-400">
+    <span className="font-mono text-[11px] tracking-wide text-neutral-400 lg:text-xs">
       Website Under Development
     </span>
 
