@@ -2,6 +2,7 @@
 import Lanyard from "@/components/Lanyard";
 import TechText from "@/components/TechText";
 import SplitFlapText from "@/components/SplitFlapText";
+import LetterGlitch from "@/components/Letterglitch";
 import { Orbitron } from "next/font/google";
 
 const orbitron = Orbitron({
@@ -12,6 +13,28 @@ const orbitron = Orbitron({
 export default function Home() {
   return (
     <main className="relative flex min-h-svh w-full flex-col overflow-hidden bg-black text-white lg:block lg:min-h-screen">
+
+      {/* Letter Glitch - Full Screen Background */}
+      <div aria-hidden="true" className="absolute inset-0 z-0">
+        <LetterGlitch
+          glitchColors={["#404040", "#737373", "#a3a3a3"]}
+          baseColor="#0a0a0a"
+          baseOpacity={0.18}
+          fontSize={14}
+          spacing={0.6}
+          density={0.9}
+          glitchAmount={0.45}
+          speed={0.8}
+          smooth
+          interactive
+          cursorRadius={140}
+          flow={0.35}
+          edgeFade={0.12}
+          centerFade={0.35}
+          intro
+          backgroundColor="#000000"
+        />
+      </div>
 
       {/* Lanyard - Full Screen Canvas */}
       {/* Mobile: canvas jadi layer absolut setinggi layar di belakang teks, spacer menjaga layout */}
