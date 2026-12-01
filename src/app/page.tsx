@@ -4,11 +4,41 @@ import TechText from "@/components/TechText";
 import SplitFlapText from "@/components/SplitFlapText";
 import LetterGlitch from "@/components/Letterglitch";
 import { Orbitron } from "next/font/google";
+import LogoLoop from "@/components/LogoLoop";
+import {
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiGithub,
+  SiHtml5,
+  SiCss,
+  SiPython,
+} from "react-icons/si";
+import { FaDatabase } from "react-icons/fa";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
 });
+
+const techLogos = [
+  { Icon: SiNextdotjs, title: "Next.js", href: "https://nextjs.org" },
+  { Icon: SiReact, title: "React", href: "https://react.dev" },
+  { Icon: SiTypescript, title: "TypeScript", href: "https://www.typescriptlang.org" },
+  { Icon: SiTailwindcss, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+  { Icon: SiNodedotjs, title: "Node.js", href: "https://nodejs.org" },
+  { Icon: SiHtml5, title: "HTML", href: "https://developer.mozilla.org/docs/Web/HTML" },
+  { Icon: SiCss, title: "CSS", href: "https://developer.mozilla.org/docs/Web/CSS" },
+  { Icon: SiPython, title: "Python", href: "https://www.python.org" },
+  { Icon: FaDatabase, title: "Database", href: "https://en.wikipedia.org/wiki/Database" },
+  { Icon: SiGithub, title: "GitHub", href: "https://github.com" },
+].map(({ Icon, title, href }) => ({
+  node: <Icon className="text-neutral-400 transition-colors hover:text-white" />,
+  title,
+  href,
+}));
 
 export default function Home() {
   return (
@@ -98,8 +128,8 @@ export default function Home() {
       </div>
 
       {/* Name Text */}
-      <section className="pointer-events-none relative z-20 mt-6 flex h-[140px] w-full items-center justify-center px-4 lg:absolute lg:bottom-4 lg:left-0 lg:mt-0 lg:h-[200px]">
-        <div className="pointer-events-auto max-w-full">
+      <section className="pointer-events-none relative z-20 mt-6 flex w-full flex-col items-center justify-center px-4 lg:absolute lg:bottom-4 lg:left-0 lg:mt-0">
+        <div className="pointer-events-auto flex h-[140px] max-w-full items-center lg:h-[200px]">
           <TechText
             text="ALDO"
             fontFamily={orbitron.style.fontFamily}
@@ -115,6 +145,22 @@ export default function Home() {
             introDuration={2}
             clickKick
             guides={false}
+          />
+        </div>
+
+        {/* Tech Logo Loop */}
+        <div className="pointer-events-auto w-full max-w-3xl">
+          <LogoLoop
+            logos={techLogos}
+            speed={60}
+            direction="left"
+            logoHeight={28}
+            gap={40}
+            pauseOnHover
+            fadeOut
+            fadeOutColor="#000000"
+            scaleOnHover
+            ariaLabel="Technologies I use"
           />
         </div>
       </section>
