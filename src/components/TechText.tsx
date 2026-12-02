@@ -61,6 +61,7 @@ export interface TechTextProps {
   intro?: 'none' | 'type' | 'assemble' | 'metrics';
   introDuration?: number;
   guides?: boolean;
+  bleed?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -124,6 +125,7 @@ const TechText = ({
   intro = 'none',
   introDuration = 2,
   guides = false,
+  bleed = 0,
   className = '',
   style
 }: TechTextProps) => {
@@ -159,7 +161,8 @@ const TechText = ({
       clickKick,
       intro,
       introDuration,
-      guides
+      guides,
+      bleed
     };
     wakeRef.current();
   });
@@ -175,6 +178,9 @@ const TechText = ({
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     let width = 1;
     let height = 1;
+    let innerWidth = 1;
+    let innerHeight = 1;
+    let pad = 0;
     let dpr = 1;
     let raf = 0;
     let last = performance.now();
@@ -277,6 +283,7 @@ const TechText = ({
         s.lineStyle,
         width,
         height,
+        pad,
         dpr
       ].join('|');
       if (key === layoutKey && word) return word;
@@ -292,19 +299,24 @@ const TechText = ({
       let m = probe.measureText(s.text);
       const fit = Math.min(
         1,
-        (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
-        (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
+        (innerWidth * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
+        (innerHeight * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
       );
       const size = s.fontSize * fit;
       setFont(probe, s, size);
       m = probe.measureText(s.text);
       const inkWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
       const inkHeight = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      const margin = width * 0.05;
+      const margin = innerWidth * 0.05;
       const start =
-        s.align === 'left' ? margin : s.align === 'right' ? width - margin - inkWidth : (width - inkWidth) / 2;
+        pad +
+        (s.align === 'left'
+          ? margin
+          : s.align === 'right'
+            ? innerWidth - margin - inkWidth
+            : (innerWidth - inkWidth) / 2);
       const x = start + m.actualBoundingBoxLeft;
-      const baseline = (height - inkHeight) / 2 + m.actualBoundingBoxAscent;
+      const baseline = pad + (innerHeight - inkHeight) / 2 + m.actualBoundingBoxAscent;
       const xHeight = baseline - probe.measureText('x').actualBoundingBoxAscent;
       const capHeight = baseline - probe.measureText('H').actualBoundingBoxAscent;
       const ascender = baseline - probe.measureText('d').actualBoundingBoxAscent;
@@ -763,10 +775,18 @@ const TechText = ({
       raf = 0;
       const s = settingsRef.current;
       if (!s) return;
-      if (sizeDirty) {
+      const wantedPad = Math.max(0, Number(s.bleed) || 0);
+      if (sizeDirty || wantedPad !== pad) {
         sizeDirty = false;
-        width = Math.max(1, container.clientWidth);
-        height = Math.max(1, container.clientHeight);
+        pad = wantedPad;
+        innerWidth = Math.max(1, container.clientWidth);
+        innerHeight = Math.max(1, container.clientHeight);
+        width = innerWidth + pad * 2;
+        height = innerHeight + pad * 2;
+        canvas.style.left = `${-pad}px`;
+        canvas.style.top = `${-pad}px`;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         const pixelWidth = Math.round(width * dpr);
         const pixelHeight = Math.round(height * dpr);
@@ -974,8 +994,8 @@ const TechText = ({
 
     const locate = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
+      pointer.x = e.clientX - rect.left + pad;
+      pointer.y = e.clientY - rect.top + pad;
     };
     const onMove = (e: PointerEvent) => {
       locate(e);
@@ -1021,7 +1041,7 @@ const TechText = ({
         performance.now() - press.time < 450
       ) {
         const rect = container.getBoundingClientRect();
-        if (Math.hypot(e.clientX - rect.left - press.x, e.clientY - rect.top - press.y) < 6) kick(press.index);
+        if (Math.hypot(e.clientX - rect.left + pad - press.x, e.clientY - rect.top + pad - press.y) < 6) kick(press.index);
       }
       press.index = -1;
       wake();
@@ -1081,7 +1101,7 @@ const TechText = ({
       role="img"
       aria-label={text}
     >
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas ref={canvasRef} className="pointer-events-none absolute left-0 top-0 block h-full w-full" />
     </div>
   );
 };

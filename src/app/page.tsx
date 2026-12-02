@@ -137,12 +137,12 @@ export default function Home() {
 
       {/* Name Text */}
       <section className="pointer-events-none relative z-20 mt-6 flex w-full flex-col items-center justify-center px-4 lg:absolute lg:bottom-4 lg:left-0 lg:mt-0">
-        <div className="pointer-events-auto flex h-[140px] max-w-full items-center lg:h-[200px]">
+        <div className="pointer-events-auto flex h-[140px] w-full max-w-3xl items-center lg:h-[200px]">
           <TechText
             text="ALDO"
             fontFamily={orbitron.style.fontFamily}
             fontWeight={700}
-            fontSize={150}
+            fontSize={120}
             color="#ffffff"
             accentColor="#ffffff"
             reveal="letter"
@@ -153,6 +153,7 @@ export default function Home() {
             introDuration={2}
             clickKick
             guides={false}
+            bleed={160}
           />
         </div>
 
