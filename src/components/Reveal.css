@@ -1,0 +1,60 @@
+.reveal {
+  --reveal-distance: 48px;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal:not(.is-visible) {
+  opacity: 0;
+}
+
+.reveal-up:not(.is-visible) {
+  transform: translateY(var(--reveal-distance));
+}
+
+.reveal-down:not(.is-visible) {
+  transform: translateY(calc(var(--reveal-distance) * -1));
+}
+
+.reveal-left:not(.is-visible) {
+  transform: translateX(calc(var(--reveal-distance) * -1));
+}
+
+.reveal-right:not(.is-visible) {
+  transform: translateX(var(--reveal-distance));
+}
+
+.reveal-scale:not(.is-visible) {
+  transform: scale(0.85);
+}
+
+.reveal-pop:not(.is-visible) {
+  transform: translateY(24px) scale(0.8);
+}
+
+.reveal-blur:not(.is-visible) {
+  filter: blur(12px);
+  transform: scale(1.04);
+}
+
+.reveal-line {
+  transform-origin: left center;
+}
+
+.reveal-line:not(.is-visible) {
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

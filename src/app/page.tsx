@@ -5,6 +5,24 @@ import SplitFlapText from "@/components/SplitFlapText";
 import LetterGlitch from "@/components/Letterglitch";
 import { Orbitron } from "next/font/google";
 import LogoLoop from "@/components/LogoLoop";
+import HalftoneReveal from "@/components/HalftoneReveal";
+import StrengthWeakness from "@/components/StrengthWeakness";
+import Reveal from "@/components/Reveal";
+
+const strengths = [
+  "Eager to learn new things",
+  "Not stuck in just one field",
+  "Brave enough to try",
+  "Problem solver",
+  "Careful when making decisions",
+];
+
+const weaknesses = [
+  "Not a fan of formal, professional stuff",
+  "Too laid-back",
+  "Overthinker",
+  "Relies too much on AI",
+];
 import {
   SiNextdotjs,
   SiReact,
@@ -42,6 +60,7 @@ const techLogos = [
 
 export default function Home() {
   return (
+    <>
     <main className="relative flex min-h-svh w-full flex-col overflow-hidden bg-black text-white lg:block lg:min-h-screen">
 
       {/* Letter Glitch - Full Screen Background */}
@@ -78,7 +97,7 @@ export default function Home() {
       <div aria-hidden className="h-[55svh] min-h-[320px] w-full shrink-0 lg:hidden" />
 
       {/* Welcome & About Me */}
-      <div className="pointer-events-none relative z-20 w-full px-6 sm:px-10 lg:absolute lg:left-[10%] lg:top-[30%] lg:w-fit lg:-translate-y-1/2 lg:px-0">
+      <div className="pointer-events-none relative z-20 w-full px-6 sm:px-10 lg:absolute lg:left-[10%] lg:top-[40%] lg:w-fit lg:-translate-y-1/2 lg:px-0">
 
         {/* Welcome Text */}
         <SplitFlapText
@@ -103,26 +122,15 @@ export default function Home() {
           intro
         />
 
-        {/* About Me */}
-        <div className="mt-6 w-full max-w-[480px] lg:absolute lg:left-0 lg:top-full lg:mt-8 lg:w-[40vw]">
-
-          {/* Decorative Line */}
+        {/* Welcome Message */}
+        <div className="mt-6 w-full max-w-[480px] lg:mt-8 lg:w-[40vw]">
           <div className="mb-4 h-[2px] w-12 bg-neutral-400" />
-
-          {/* About Me Heading */}
-          <h2
-            className={`${orbitron.className} text-lg font-bold tracking-[0.15em] text-white sm:text-xl lg:text-2xl`}
-          >
-            ABOUT ME
-          </h2>
-
-          {/* About Me Description */}
-          <p className="mt-3 text-sm font-light leading-relaxed text-neutral-400 sm:text-base lg:mt-4">
-            Hi, my name is Pniel Alfrado Salakay.
-            I'm currently studying computer science at state university of Surabaya.
-            I like to explore, learn new things, and whatever else comes my way
+          <p className="text-sm font-light leading-relaxed text-neutral-400 sm:text-base">
+            Welcome to my portfolio website. Feel free to take a look around. 
+            This website is still under development because I, the programmer, only work on it when I'm in the mood.
+            I’ve also been enjoying playing video games lately, so I tend to forget about this project.
+            Just wait :)
           </p>
-
         </div>
 
       </div>
@@ -167,7 +175,7 @@ export default function Home() {
 
 
 {/* Development Status */}
-<div className="pointer-events-none z-50 mt-auto flex justify-center px-4 pb-6 pt-2 lg:fixed lg:bottom-5 lg:right-5 lg:mt-0 lg:p-0">
+<div className="pointer-events-none fixed bottom-4 right-4 z-50 lg:bottom-5 lg:right-5">
   <div className="flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/80 px-3 py-2 backdrop-blur-md lg:gap-3 lg:px-4 lg:py-2.5">
 
     {/* Animated Status Indicator */}
@@ -186,5 +194,68 @@ export default function Home() {
 
 
     </main>
+
+      {/* About Me & Halftone Reveal */}
+      <section className="relative w-full bg-black px-6 py-16 text-white sm:px-10 lg:py-24">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-10 md:flex-row md:justify-between md:gap-16">
+
+        {/* About Me */}
+        <div className="w-full max-w-[480px]">
+
+          {/* Decorative Line */}
+          <Reveal variant="line" className="mb-4 h-[2px] w-12 bg-neutral-400" />
+
+          {/* About Me Heading */}
+          <Reveal
+            as="h2"
+            variant="left"
+            delay={100}
+            className={`${orbitron.className} text-lg font-bold tracking-[0.15em] text-white sm:text-xl lg:text-2xl`}
+          >
+            ABOUT ME
+          </Reveal>
+
+          {/* About Me Description */}
+          <Reveal
+            as="p"
+            variant="up"
+            delay={250}
+            className="mt-3 text-sm font-light leading-relaxed text-neutral-400 sm:text-base lg:mt-4"
+          >
+            Hi, my name is Pniel Alfrado Salakay.
+            I&apos;m currently studying computer science at state university of Surabaya.
+            I like to explore, learn new things, and whatever else comes my way
+          </Reveal>
+
+        </div>
+
+        {/* Halftone Image */}
+        <Reveal variant="blur" delay={150} className="aspect-square w-full max-w-sm shrink-0">
+          <HalftoneReveal
+            fit="contain"
+            mode="mono"
+            shape="dot"
+            cellSize={7}
+            inkColor="#f5f5f5"
+            paperColor="#000000"
+            revealRadius={160}
+            softness={0.6}
+            linger={1.2}
+            clickBurst
+            intro
+          />
+        </Reveal>
+        </div>
+      </section>
+
+      {/* Strengths & Weaknesses */}
+      <section className="relative w-full bg-black pb-16 text-white lg:pb-24">
+        <StrengthWeakness
+          headingClassName={orbitron.className}
+          strengths={strengths}
+          weaknesses={weaknesses}
+        />
+      </section>
+    </>
   );
 }
