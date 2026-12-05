@@ -9,6 +9,7 @@ import HalftoneReveal from "@/components/HalftoneReveal";
 import StrengthWeakness from "@/components/StrengthWeakness";
 import Reveal from "@/components/Reveal";
 import Projects, { type Project } from "@/components/Projects";
+import SiteNav from "@/components/SiteNav";
 
 const strengths = [
   "Eager to learn new things",
@@ -97,7 +98,8 @@ const techLogos = [
 export default function Home() {
   return (
     <>
-    <main className="relative flex min-h-svh w-full flex-col overflow-hidden bg-black text-white lg:block lg:min-h-screen">
+    <SiteNav />
+    <main id="home" className="relative flex min-h-svh w-full flex-col overflow-hidden bg-black text-white lg:block lg:min-h-screen">
 
       {/* Letter Glitch - Full Screen Background */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
@@ -233,7 +235,7 @@ export default function Home() {
     </main>
 
       {/* About Me & Halftone Reveal */}
-      <section className="relative w-full bg-black px-6 py-16 text-white sm:px-10 lg:py-24">
+      <section id="about" className="relative w-full scroll-mt-20 bg-black px-6 py-16 text-white sm:px-10 lg:py-24">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-10 md:flex-row md:justify-between md:gap-16">
 
         {/* About Me */}
@@ -286,7 +288,7 @@ export default function Home() {
       </section>
 
       {/* Strengths & Weaknesses */}
-      <section className="relative w-full bg-black pb-16 text-white lg:pb-24">
+      <section id="strengths" className="relative w-full scroll-mt-20 bg-black pb-16 text-white lg:pb-24">
         <StrengthWeakness
           headingClassName={orbitron.className}
           strengths={strengths}
@@ -295,7 +297,7 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section className="relative w-full bg-black px-6 pb-16 text-white sm:px-10 lg:pb-24">
+      <section id="projects" className="relative w-full scroll-mt-20 bg-black px-6 pb-16 text-white sm:px-10 lg:pb-24">
         <Projects projects={projects} headingClassName={orbitron.className} />
       </section>
     </>
