@@ -223,7 +223,7 @@ export default function Home() {
             delay={250}
             className="mt-3 text-sm font-light leading-relaxed text-neutral-400 sm:text-base lg:mt-4"
           >
-            Hi, my name is Pniel Alfrado Salakay.
+            Hi, my name is Pniel Alfrado Salakay, but everyone calls me Aldo or Niel.
             I&apos;m currently studying computer science at state university of Surabaya.
             I like to explore, learn new things, and whatever else comes my way
           </Reveal>
