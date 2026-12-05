@@ -8,6 +8,7 @@ import LogoLoop from "@/components/LogoLoop";
 import HalftoneReveal from "@/components/HalftoneReveal";
 import StrengthWeakness from "@/components/StrengthWeakness";
 import Reveal from "@/components/Reveal";
+import Projects, { type Project } from "@/components/Projects";
 
 const strengths = [
   "Eager to learn new things",
@@ -22,6 +23,41 @@ const weaknesses = [
   "Too laid-back",
   "Overthinker",
   "Relies too much on AI",
+];
+
+const projects: Project[] = [
+  {
+    title: "Rata.in",
+    description:
+      "A web app for citizens to report road damage in Batam. Upload a photo, pin the location, and an AI model detects the damage type and severity. Admins track and update repairs from a dashboard.",
+    roles: ["Project Manager", "Back-End Developer"],
+    tech: ["Node.js", "SQLite", "YOLO11 ONNX", "JavaScript"],
+    href: "https://github.com/NBFiidly/rata-in-web",
+  },
+  {
+    title: "UnivTalk",
+    description:
+      "A discussion platform where university students can connect, share ideas, and collaborate through categorized forums.",
+    roles: ["Front-End Developer", "Bug Hunter"],
+    tech: ["TypeScript", "React", "Go", "PostgreSQL"],
+    href: "https://github.com/Ariffansyah/UnivTalk",
+  },
+  {
+    title: "Smart School Learning Platform",
+    description:
+      "A school profile website and teacher workspace for SDN Bangah No. 383, with school news, accounts for admins and teachers, and learning tools in one place.",
+    roles: ["Designer", "Front-End Developer"],
+    tech: ["Next.js", "React", "PostgreSQL", "Supabase"],
+    href: "https://github.com/0xfrq/miniproject",
+  },
+  {
+    title: "Computer Vision & Image Processing",
+    description:
+      "Face detection and matching built from scratch with classic image processing: a custom Haar cascade engine, geometric facial features, skin segmentation, and edge detection. No deep learning models.",
+    roles: [],
+    tech: ["Python", "NumPy", "Pillow"],
+    href: "https://github.com/aikokaii/DigitalImageProcessing",
+  },
 ];
 import {
   SiNextdotjs,
@@ -256,6 +292,11 @@ export default function Home() {
           strengths={strengths}
           weaknesses={weaknesses}
         />
+      </section>
+
+      {/* Projects */}
+      <section className="relative w-full bg-black px-6 pb-16 text-white sm:px-10 lg:pb-24">
+        <Projects projects={projects} headingClassName={orbitron.className} />
       </section>
     </>
   );
